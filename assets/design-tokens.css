@@ -1,0 +1,38 @@
+/* Portfolio design tokens (from the CP handoff, contrast verified in components with axe). */
+:root {
+  color-scheme: dark;
+  --color-canvas: #0b1426;
+  --color-surface: #162238;
+  --color-text: #f3f6fc;
+  --color-muted: #b5c2d6;
+  --color-action: #55c7f3;
+  --color-positive: #40d6b0;
+  --color-secondary: #ad95fa;
+  --color-attention: #f2be58;
+  --color-alert: #ff8797;
+  --color-border: rgb(181 194 214 / 22%);
+  --bucket-fresh: var(--color-positive);
+  --bucket-active: var(--color-action);
+  --bucket-aging: var(--color-attention);
+  --bucket-over-30: var(--color-alert);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-hero: clamp(2rem, 4vw, 3rem);
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+  --radius-card: 0.875rem;
+  --content-max: 75rem;
+  --motion-fast: 160ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; }
+}
