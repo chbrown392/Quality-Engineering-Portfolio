@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Work Item Aging — Interactive Demonstration | Chasio Brown</title><meta name="description" content="An interactive demonstration, on fictional data, of a work-item aging report Chasio Brown created for enterprise CRM delivery triage."><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/styles.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap navin"><a class="brand" href="../index.html">Chasio Brown<span>.</span></a><div class="links"><a href="../index.html#work-samples" aria-current="page">Work Samples</a><a href="../index.html#case-studies">Case Studies</a><a href="../index.html#frameworks">Frameworks</a><a href="../index.html#about">About</a><a class="btn" href="../index.html#contact">Contact</a></div></div></nav>
+<main id="main" class="wrap page">
+  <p class="kicker">Work sample · Interactive demonstration</p>
+  <h1 class="page-title">Work Item Aging — Interactive Demonstration</h1>
+  <p class="notice"><b>Fictional records</b> demonstrate a reporting approach I created for enterprise CRM delivery. This is not live employer data. Data as of <b id="ag-asof">December 1, 2026</b>.</p>
+
+  <section class="ag-story" aria-labelledby="story-h">
+    <h2 id="story-h" class="sr-only">About this report</h2>
+    <div class="story-grid">
+      <div class="card"><span class="tag">Context</span><p>The team's unresolved work lived in sprint, operations and backlog queues. The goal was one view of what had been waiting longest and what needed a conversation.</p></div>
+      <div class="card"><span class="tag">My contribution</span><p>I created a work-item aging report that groups unresolved items by age since creation and by workflow status, with the latest comment beside each item.</p></div>
+      <div class="card"><span class="tag">How the team used it</span><p>It gave the team a common view of aging work and items needing discussion, supporting triage and release-readiness conversations.</p></div>
+      <div class="card"><span class="tag">Evidence</span><p>This page rebuilds the report's behavior on fictional records. No employer data, ticket keys or comments are included.</p></div>
+    </div>
+  </section>
+
+  <p id="ag-loading" class="ag-loading">Loading the demonstration…</p>
+  <p id="ag-data-errors" class="ag-error" role="status"></p>
+  <div id="ag-dashboard" data-src="../assets/data/aging-demo.json" hidden>
+    <h2 class="sr-only">Summary</h2>
+    <div id="ag-cards" class="ag-cards" role="group" aria-label="Filter by age bucket"></div>
+
+    <div class="ag-charts">
+      <section class="card ag-chart" aria-labelledby="dist-h"><h2 id="dist-h">Aging distribution</h2><p class="ag-help">Select a bar to filter. Percentages use the filtered total and may add up to 99% or 101% after rounding.</p><div id="ag-chart-dist"></div><p id="ag-dist-summary" class="ag-meta" aria-live="polite"></p></section>
+      <section class="card ag-chart" aria-labelledby="status-h"><h2 id="status-h">Workflow status</h2><p class="ag-help">Where unresolved work sits. Select a bar to filter.</p><div id="ag-chart-status"></div></section>
+    </div>
+
+    <section class="card ag-controls" aria-labelledby="filters-h">
+      <h2 id="filters-h">Filters</h2>
+      <div class="ag-form">
+        <label>Section<select id="ag-section"><option value="">All sections</option></select></label>
+        <label>Age<select id="ag-bucket"><option value="">All ages</option></select></label>
+        <label>Status<select id="ag-status"><option value="">All statuses</option></select></label>
+        <label>Assignee<select id="ag-assignee"><option value="">All assignees</option></select></label>
+        <label class="ag-search">Search<input id="ag-search" type="search" autocomplete="off" placeholder="Key, summary, assignee, epic or comment"></label>
+        <button id="ag-reset" type="button" class="btn secondary">Reset filters</button>
+      </div>
+      <div id="ag-chips-wrap" hidden><span class="ag-meta">Active filters:</span><ul id="ag-chips" class="ag-chips" role="list"></ul></div>
+    </section>
+
+    <section aria-labelledby="table-h">
+      <div class="ag-tablehead"><h2 id="table-h">Unresolved items</h2><p id="ag-count" class="ag-meta" role="status" aria-live="polite"></p></div>
+      <div id="ag-table-wrap" class="ag-table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
+        <table id="ag-table" class="ag-table">
+          <thead><tr>
+            <th data-col="key" scope="col"><button type="button" data-sort="key">Key</button></th>
+            <th data-col="summary" scope="col"><button type="button" data-sort="summary">Summary</button></th>
+            <th data-col="section" scope="col"><button type="button" data-sort="section">Section</button></th>
+            <th data-col="status" scope="col"><button type="button" data-sort="status">Status</button></th>
+            <th data-col="age" scope="col" class="num"><button type="button" data-sort="age">Age</button></th>
+            <th data-col="assignee" scope="col"><button type="button" data-sort="assignee">Assignee</button></th>
+            <th data-col="epicName" scope="col"><button type="button" data-sort="epicName">Epic</button></th>
+            <th data-col="lastComment" scope="col"><button type="button" data-sort="lastComment">Latest comment</button></th>
+          </tr></thead>
+          <tbody id="ag-tbody"></tbody>
+        </table>
+      </div>
+      <div id="ag-empty" class="card ag-empty" hidden><p>No records match these filters.</p><button type="button" class="btn secondary" onclick="document.getElementById('ag-reset').click()">Reset filters</button></div>
+      <div id="ag-pager" class="ag-pager"><button id="ag-prev" type="button" class="btn secondary">Previous</button><span id="ag-page" class="ag-meta"></span><button id="ag-next" type="button" class="btn secondary">Next</button></div>
+    </section>
+  </div>
+
+  <section class="card ag-notes" aria-labelledby="read-h">
+    <h2 id="read-h">How to read this report</h2>
+    <ul class="list">
+      <li><b>Age</b> is calendar days from creation to the as-of date. It does not measure inactivity, priority or a missed SLA.</li>
+      <li><b>Buckets</b> don't overlap: Fresh 0–7 days, Active 8–14, Aging 15–30, Over 30 days 31+.</li>
+      <li>The aging chart supports triage conversations; the status chart shows where unresolved work sits. <b>Neither one measures sprint velocity or proves delivery got faster.</b> A velocity chart would need sprint dates, consistent estimates and completed work; a release timeline would need planned and actual dates.</li>
+    </ul>
+  </section>
+  <a class="back" href="../index.html#work-samples">← Back to work samples</a>
+</main>
+<footer><div class="wrap">All records on this page are fictional. Names such as “Team Member A” and keys such as DEMO-001 are placeholders.</div></footer>
+<script src="../assets/js/aging-core.js"></script><script src="../assets/js/aging-dashboard.js"></script>
+</body></html>

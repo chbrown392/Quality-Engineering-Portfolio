@@ -30,6 +30,10 @@ I build quality into the delivery lifecycle rather than treating testing as a fi
 - Defect Template
 - Release Readiness Checklist
 
+## Work Sample
+
+- [Work Item Aging — interactive demonstration](work-samples/work-item-aging.html) (fictional data): a reporting approach for triage and release-readiness conversations.
+
 ## Results Highlights
 
 - Raised pre-release defect detection from about 78% to 96% (about 80% fewer defects reaching production)
