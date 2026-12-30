@@ -30,6 +30,16 @@ I build quality into the delivery lifecycle rather than treating testing as a fi
 - Defect Template
 - Release Readiness Checklist
 
+## Results Highlights
+
+- Raised pre-release defect detection from about 78% to 96% (about 80% fewer defects reaching production)
+- Raised CSAT (customer satisfaction) score from about 80% to 100%
+- Built a UAT process from zero, with 10–12 business testers enrolled and 5–8 taking part every cycle
+- Caught a point-of-sale rounding defect estimated at about $1M a year in customer overcharges
+- 1,000+ test cases written and run each year; 170+ Salesforce sprints supported
+
+Methods for each figure are shown on the site.
+
 ## Experience Highlights
 
 - 12+ years of software quality assurance experience
