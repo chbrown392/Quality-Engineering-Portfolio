@@ -28,8 +28,12 @@ const txt = (p, s) => p.locator(s).innerText();
   await p.goto(BASE + "/", { waitUntil: "networkidle" });
   const first = await p.evaluate(() => { const r = document.querySelector("h1").getBoundingClientRect(); return r.bottom < innerHeight; });
   check("Positioning: name, role, headline and actions in first screen", first && (await p.locator(".hero .eyebrow").textContent()).includes("Salesforce QA Leader") && (await p.locator(".hero .btn").count()) === 2);
-  await p.waitForSelector(".hero-chart .ag-bar");
-  check("Hero demo chart renders 4 buckets", (await p.locator(".hero-chart .ag-bar").count()) === 4);
+  await p.waitForSelector("#work-samples .ag-bar");
+  check("Demo chart lives only in Work Samples (none in hero)", (await p.locator(".hero [data-aging-preview]").count()) === 0);
+  const order = await p.$$eval("main > section", (ss) => ss.map((x) => x.id));
+  check("Section order: About first, then work samples, case studies, frameworks, contact", JSON.stringify(order) === JSON.stringify(["about","experience","results","work-samples","operating-model","case-studies","frameworks","contact"]), order.join(","));
+  const nav = await p.$$eval(".links a", (as) => as.map((a) => a.textContent));
+  check("Nav order: About, Work Samples, Case Studies, Frameworks, Contact", nav.join("|") === "About|Work Samples|Case Studies|Frameworks|Contact", nav.join("|"));
   check("Preview shows two charts + demo label", (await p.locator("#work-samples .ag-fig").count()) === 2 && (await txt(p, "#work-samples")).includes("Not live employer data"));
   for (const id of ["results", "operating-model", "quality-systems", "case-studies", "frameworks", "toolkit", "leadership", "contact", "work-samples", "about", "experience"]) {
     if (!(await p.locator("#" + id).count())) check("Anchor #" + id + " exists", false);

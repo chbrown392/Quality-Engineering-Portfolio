@@ -1,5 +1,11 @@
 # Release Notes
 
+## v3.1 · 2026-12-31 · About first (Chas's review)
+- Navigation is now About · Work Samples · Case Studies · Frameworks · Contact.
+- About now comes right after the opening section, followed by Experience and Results.
+- The aging demonstration chart moved out of the opening section. It now appears only in Work Samples, next to the full dashboard link.
+- The featured operating-model case study now sits with the other case studies.
+
 ## v3.0 · 2026-12-30 · Redesign (Phase 3, from CP's handoff) — in review, not published
 - New look: navy/cyan palette from CP's design tokens, compact hero with a demonstration chart, simpler navigation (Work Samples · Case Studies · Frameworks · About · Contact). Old links (#results, #quality-systems, #toolkit, #leadership and so on) still work.
 - **Experience & Leadership** section (12+ years QA, 10+ Salesforce, teams up to 6), kept separate from the measured **Results**, which are unchanged.

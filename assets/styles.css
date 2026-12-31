@@ -224,3 +224,5 @@ button.ag-bar:focus-visible{outline:3px solid var(--color-action);outline-offset
 .more-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1023px){.lib .more-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:639px){.lib .more-list{grid-template-columns:1fr!important}}
+.hero.hero-solo{grid-template-columns:minmax(0,1fr)}
+.hero.hero-solo h1{max-width:22ch}
