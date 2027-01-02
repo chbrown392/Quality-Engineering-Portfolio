@@ -1,5 +1,8 @@
 # Release Notes
 
+## v3.2 · 2027-01-01 · Estimate labelled (CP review)
+- The ~$1M rounding-defect figure is now labelled as projected overcharges prevented, built from a month of customer checks (Chas, Jan 1). Same inputs, monthly step shown.
+
 ## v3.1 · 2026-12-31 · About first (Chas's review)
 - Navigation is now About · Work Samples · Case Studies · Frameworks · Contact.
 - About now comes right after the opening section, followed by Experience and Results.
